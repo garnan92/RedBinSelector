@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedBin Selector — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body class="bg-redbin-black text-white">
+  <div class="max-w-lg mx-auto p-8">
+
+    <!-- Header -->
+    <div class="flex items-center gap-3 mb-8">
+      <img src="../icons/icon-48.png" alt="RedBin Selector" class="w-10 h-10" />
+      <div>
+        <h1 class="text-xl font-bold">RedBin Selector</h1>
+        <p class="text-xs text-redbin-muted">Options</p>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="bg-redbin-surface border border-redbin-border rounded-xl p-5 mb-4">
+      <h2 class="text-sm font-semibold mb-4">Theme</h2>
+      <div class="flex gap-3">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="theme" value="system" id="theme-system" class="accent-redbin-red" />
+          <span class="text-sm">System</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="theme" value="dark" id="theme-dark" class="accent-redbin-red" />
+          <span class="text-sm">Dark</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="theme" value="light" id="theme-light" class="accent-redbin-red" />
+          <span class="text-sm">Light</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Cleaning speed -->
+    <div class="bg-redbin-surface border border-redbin-border rounded-xl p-5 mb-4">
+      <h2 class="text-sm font-semibold mb-4">Cleaning Speed</h2>
+      <div class="flex gap-3">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="speed" value="slow" id="speed-slow" class="accent-redbin-red" />
+          <span class="text-sm">Slow</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="speed" value="normal" id="speed-normal" class="accent-redbin-red" />
+          <span class="text-sm">Normal</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="radio" name="speed" value="fast" id="speed-fast" class="accent-redbin-red" />
+          <span class="text-sm">Fast</span>
+        </label>
+      </div>
+      <p class="text-xs text-redbin-muted mt-3">Slow is safer on slow connections. Fast may miss some videos.</p>
+    </div>
+
+    <!-- Confirm before delete -->
+    <div class="bg-redbin-surface border border-redbin-border rounded-xl p-5 mb-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-semibold">Confirm Before Delete</h2>
+          <p class="text-xs text-redbin-muted mt-1">Show a confirmation dialog before deleting all videos.</p>
+        </div>
+        <label class="flex items-center cursor-pointer">
+          <input type="checkbox" id="confirm-before-cleaning" class="w-5 h-5 accent-redbin-red" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Save button -->
+    <button
+      id="btn-save"
+      class="w-full py-3 px-4 bg-redbin-red hover:bg-redbin-redHover rounded-xl text-sm font-bold transition-colors"
+    >
+      Save Settings
+    </button>
+
+    <div id="save-msg" class="hidden text-center text-sm text-redbin-muted mt-3">
+      Settings saved.
+    </div>
+
+  </div>
+  <script type="module" src="options.ts"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedBin Selector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body class="bg-redbin-black text-white">
+  <div class="flex flex-col items-center p-5 gap-4" style="min-height:540px;">
+
+    <!-- Header -->
+    <div class="flex flex-col items-center gap-2 pt-2">
+      <img src="../icons/icon-48.png" alt="RedBin Selector logo" class="w-12 h-12" />
+      <h1 class="text-xl font-bold tracking-tight">RedBin Selector</h1>
+      <span class="text-xs text-redbin-muted">v1.0.0</span>
+    </div>
+
+    <!-- Status card -->
+    <div id="status-card" class="w-full bg-redbin-surface border border-redbin-border rounded-xl p-4">
+      <div id="status-text" class="text-sm text-redbin-muted text-center">
+        Open YouTube Watch Later to get started.
+      </div>
+    </div>
+
+    <!-- Main actions -->
+    <div class="w-full flex flex-col gap-3">
+      <button
+        id="btn-open-wl"
+        class="w-full py-3 px-4 bg-redbin-soft border border-redbin-border rounded-xl text-sm font-medium hover:border-redbin-red transition-colors"
+      >
+        Open Watch Later
+      </button>
+
+      <div id="wl-actions" class="hidden flex-col gap-3">
+        <button
+          id="btn-delete-all"
+          class="w-full py-3 px-4 bg-redbin-red hover:bg-redbin-redHover rounded-xl text-sm font-bold transition-colors"
+        >
+          Delete All
+        </button>
+        <button
+          id="btn-selector-mode"
+          class="w-full py-3 px-4 bg-redbin-soft border border-redbin-border rounded-xl text-sm font-medium hover:border-redbin-red transition-colors"
+        >
+          Selector Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress card -->
+    <div id="progress-card" class="hidden w-full bg-redbin-surface border border-redbin-border rounded-xl p-4">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-sm font-medium">Progress</span>
+        <span id="progress-percent" class="text-sm text-redbin-red font-bold">0%</span>
+      </div>
+      <div class="w-full bg-redbin-soft rounded-full h-2 mb-3">
+        <div id="progress-bar" class="bg-redbin-red h-2 rounded-full transition-all" style="width:0%"></div>
+      </div>
+      <div id="progress-step" class="text-xs text-redbin-muted mb-3">Starting…</div>
+      <div class="flex gap-2">
+        <button
+          id="btn-pause"
+          class="flex-1 py-2 px-4 bg-redbin-soft border border-redbin-border rounded-xl text-sm text-redbin-muted hover:border-redbin-red hover:text-white transition-colors"
+        >
+          Pause
+        </button>
+        <button
+          id="btn-cancel"
+          class="flex-1 py-2 px-4 bg-redbin-soft border border-redbin-border rounded-xl text-sm text-redbin-muted hover:border-redbin-red hover:text-white transition-colors"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- Donation card -->
+    <div class="w-full bg-redbin-surface border border-redbin-border rounded-xl p-4 mt-auto">
+      <p class="text-xs text-redbin-muted text-center mb-3">
+        ❤️ RedBin is free. Donations help keep development going.
+      </p>
+      <button
+        id="btn-donate"
+        class="w-full py-2 px-4 bg-redbin-soft border border-redbin-border rounded-xl text-xs text-redbin-muted hover:border-redbin-red hover:text-white transition-colors"
+      >
+        Donate with PayPal
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Confirmation modal -->
+  <div
+    id="modal-overlay"
+    class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50"
+  >
+    <div class="bg-redbin-surface border border-redbin-border rounded-xl p-6 mx-4 max-w-sm w-full">
+      <h2 class="text-base font-bold mb-2">Delete all videos from Watch Later?</h2>
+      <p class="text-sm text-redbin-muted mb-5">
+        This action will remove all videos from your Watch Later playlist.
+        You can cancel the process while it is running.
+      </p>
+      <div class="flex gap-3 mb-5">
+        <button
+          id="modal-cancel"
+          class="flex-1 py-2 px-4 bg-redbin-soft border border-redbin-border rounded-xl text-sm hover:border-white transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          id="modal-confirm"
+          class="flex-1 py-2 px-4 bg-redbin-red hover:bg-redbin-redHover rounded-xl text-sm font-bold transition-colors"
+        >
+          Delete Everything
+        </button>
+      </div>
+      <div class="border-t border-redbin-border pt-4">
+        <p class="text-xs text-redbin-muted text-center mb-3">
+          ❤️ Enjoying RedBin Selector? This extension is free.<br/>
+          Donations help support development.
+        </p>
+        <button
+          id="modal-donate"
+          class="w-full py-2 px-4 bg-redbin-soft border border-redbin-border rounded-xl text-xs text-redbin-muted hover:border-redbin-red hover:text-white transition-colors"
+        >
+          Donate with PayPal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>
