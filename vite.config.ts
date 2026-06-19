@@ -37,7 +37,8 @@ export default defineConfig({
       },
     },
     target: "esnext",
-    minify: false,
+    minify: "esbuild",
+    sourcemap: "inline",
   },
   publicDir: resolve(__dirname, "public"),
 });
